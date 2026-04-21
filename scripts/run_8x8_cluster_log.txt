@@ -1,0 +1,28 @@
+Counting closed knight's tours on 8x8 (method=v6, workers=10, checkpoint=/Users/rupak/Code/BDDExperiments/_cache/ckpt_8x8.pkl)
+  half counters ready in 151.2s  |lower|=10,266,793 |upper|=10,266,793
+  buckets: L=716,176  U=716,176
+  compose over 716,176 prof_L tasks (of 716,176), workers=10
+    pool.imap_unordered chunksize=64
+    [961/716,176] (0.1%) elapsed=62s eta=46284s partial=16,500,519,028
+    [1,473/716,176] (0.2%) elapsed=134s eta=64870s partial=26,322,791,440
+    [1,729/716,176] (0.2%) elapsed=211s eta=87312s partial=42,264,481,138
+    [2,305/716,176] (0.3%) elapsed=273s eta=84551s partial=53,758,238,845
+    [3,580/716,176] (0.5%) elapsed=329s eta=65503s partial=82,358,629,745
+    [4,161/716,176] (0.6%) elapsed=394s eta=67404s partial=91,251,137,682
+    [5,057/716,176] (0.7%) elapsed=472s eta=66314s partial=105,146,069,281
+    [5,313/716,176] (0.7%) elapsed=717s eta=95976s partial=110,300,143,683
+    [5,505/716,176] (0.8%) elapsed=792s eta=102242s partial=159,414,083,545
+    [5,633/716,176] (0.8%) elapsed=1056s eta=133208s partial=164,637,501,762
+    [5,825/716,176] (0.8%) elapsed=1131s eta=137922s partial=178,160,128,334
+    [6,209/716,176] (0.9%) elapsed=1193s eta=136402s partial=197,529,582,215
+    [6,401/716,176] (0.9%) elapsed=1255s eta=139134s partial=210,392,074,638
+    [6,977/716,176] (1.0%) elapsed=1323s eta=134505s partial=221,266,652,002
+    [7,160/716,176] (1.0%) elapsed=1373s eta=135964s partial=230,549,420,040
+Counting closed knight's tours on 8x8 (method=v6, workers=8, checkpoint=/Users/rupak/Code/BDDExperiments/_cache/ckpt_8x8.pkl)
+  half counters ready in 125.6s  |lower|=10,266,793 |upper|=10,266,793
+  buckets: L=716,176  U=716,176
+  resuming from checkpoint: done=7,169/716,176 partial=231,637,170,870
+  compose over 709,007 prof_L tasks (of 716,176), workers=8
+    pool.imap_unordered chunksize=64
+Counting closed knight's tours on 8x8 (method=v6, workers=8, checkpoint=/Users/rupak/Code/BDDExperiments/_cache/ckpt_8x8.pkl)
+  half counters ready in 89.0s  |lower|=10,266,793 |upper|=10,266,793

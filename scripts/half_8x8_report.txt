@@ -1,0 +1,8 @@
+build_time=0.33s
+iter+aggregate_time=1645.21s
+#half-tours=85,123,248
+#distinct_path_structures=10,266,793
+#profile_buckets=716,176
+max_bucket_size=2,296
+sum_squared_bucket_sizes=952,627,751
+top-20-bucket-sizes=[2296, 1904, 1904, 1902, 1889, 1889, 1631, 1631, 1490, 1453, 1453, 1317, 1317, 1251, 1251, 1229, 1229, 1212, 1212, 1201]

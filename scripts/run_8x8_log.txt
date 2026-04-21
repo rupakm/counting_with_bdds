@@ -1,0 +1,15 @@
+Counting closed knight's tours on 8x8 via half-board decomposition (method=v6, workers=8)...
+  half counters ready in 111.3s  |lower|=10,266,793 |upper|=10,266,793
+  buckets: L=716,176  U=716,176
+  compose over 716,176 prof_L tasks, workers=8
+    pool.imap_unordered chunksize=64
+    [641/716,176] (0.1%) elapsed=61s eta=67677s partial=12,808,898,882
+    [1,345/716,176] (0.2%) elapsed=124s eta=66004s partial=23,827,488,249
+    [1,793/716,176] (0.3%) elapsed=214s eta=85291s partial=43,059,695,276
+    [3,393/716,176] (0.5%) elapsed=275s eta=57749s partial=77,360,239,996
+    [3,580/716,176] (0.5%) elapsed=279s eta=55594s partial=78,673,266,112
+    [4,289/716,176] (0.6%) elapsed=342s eta=56721s partial=88,928,774,059
+    [5,185/716,176] (0.7%) elapsed=402s eta=55182s partial=107,372,639,151
+    [5,313/716,176] (0.7%) elapsed=607s eta=81210s partial=110,300,143,683
+    [5,377/716,176] (0.8%) elapsed=669s eta=88493s partial=123,857,277,869
+    [5,441/716,176] (0.8%) elapsed=746s eta=97497s partial=127,395,682,556

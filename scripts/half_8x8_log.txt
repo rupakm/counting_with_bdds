@@ -1,0 +1,26 @@
+  iterated 5,000,000 / 85,123,248 (6%) elapsed=94s |distinct|=1,119,816
+  iterated 10,000,000 / 85,123,248 (12%) elapsed=188s |distinct|=1,967,450
+  iterated 15,000,000 / 85,123,248 (18%) elapsed=283s |distinct|=2,734,928
+  iterated 20,000,000 / 85,123,248 (23%) elapsed=378s |distinct|=3,087,606
+  iterated 25,000,000 / 85,123,248 (29%) elapsed=473s |distinct|=3,641,422
+  iterated 30,000,000 / 85,123,248 (35%) elapsed=569s |distinct|=4,329,729
+  iterated 35,000,000 / 85,123,248 (41%) elapsed=665s |distinct|=5,170,330
+  iterated 40,000,000 / 85,123,248 (47%) elapsed=758s |distinct|=5,265,527
+  iterated 45,000,000 / 85,123,248 (53%) elapsed=856s |distinct|=5,665,541
+  iterated 50,000,000 / 85,123,248 (59%) elapsed=951s |distinct|=5,928,039
+  iterated 55,000,000 / 85,123,248 (65%) elapsed=1049s |distinct|=6,048,819
+  iterated 60,000,000 / 85,123,248 (70%) elapsed=1145s |distinct|=6,993,975
+  iterated 65,000,000 / 85,123,248 (76%) elapsed=1246s |distinct|=7,809,265
+  iterated 70,000,000 / 85,123,248 (82%) elapsed=1342s |distinct|=8,796,655
+  iterated 75,000,000 / 85,123,248 (88%) elapsed=1448s |distinct|=9,430,130
+  iterated 80,000,000 / 85,123,248 (94%) elapsed=1545s |distinct|=10,031,755
+  iterated 85,000,000 / 85,123,248 (100%) elapsed=1643s |distinct|=10,257,822
+build_time=0.33s
+iter+aggregate_time=1645.21s
+#half-tours=85,123,248
+#distinct_path_structures=10,266,793
+#profile_buckets=716,176
+max_bucket_size=2,296
+sum_squared_bucket_sizes=952,627,751
+top-20-bucket-sizes=[2296, 1904, 1904, 1902, 1889, 1889, 1631, 1631, 1490, 1453, 1453, 1317, 1317, 1251, 1251, 1229, 1229, 1212, 1212, 1201]
+

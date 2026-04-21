@@ -1,0 +1,126 @@
+"""Parallel compose v3.
+
+Distributes the per-prof_L work across worker processes via
+multiprocessing.Pool. Each worker independently:
+
+  * builds the L-constrained crossings ZDD for its profile,
+  * iterates C's, tabulates alpha counts per induced prof_U,
+  * inner-composes against bucket_U and returns a partial total.
+
+The main process sums partial totals.
+"""
+from __future__ import annotations
+
+import os
+from collections import Counter, defaultdict
+from multiprocessing import Pool
+
+from graphillion import GraphSet
+
+from compose import _bucket_by_profile
+from compose_v2 import (
+    _matching_of_path_structure,
+    alpha_of_crossings,
+    has_singleton_cycle,
+    is_hamiltonian_cycle_on_vmatch,
+)
+from half_tours import half_tour_structures, split_board
+
+# Worker-global state (set via initializer).
+_WORKER_STATE: dict = {}
+
+
+def _init_worker(
+    crossings: list,
+    b_L_sorted: tuple,
+    b_U_sorted: tuple,
+    boundary_U_set: set,
+    bucket_U: dict,
+) -> None:
+    GraphSet.set_universe(list(crossings))
+    _WORKER_STATE["crossings"] = crossings
+    _WORKER_STATE["b_L_sorted"] = b_L_sorted
+    _WORKER_STATE["b_U_sorted"] = b_U_sorted
+    _WORKER_STATE["boundary_U_set"] = boundary_U_set
+    _WORKER_STATE["bucket_U"] = bucket_U
+
+
+def _work_one_profile_L(args: tuple) -> int:
+    prof_L, items_L = args
+    b_L_sorted = _WORKER_STATE["b_L_sorted"]
+    b_U_sorted = _WORKER_STATE["b_U_sorted"]
+    boundary_U_set = _WORKER_STATE["boundary_U_set"]
+    bucket_U = _WORKER_STATE["bucket_U"]
+
+    req_L = dict(zip(b_L_sorted, prof_L))
+    deg: dict[int, object] = dict(req_L)
+    for v in b_U_sorted:
+        deg[v] = range(3)
+    zdd = GraphSet.graphs(degree_constraints=deg, no_loop=True)
+
+    alpha_table: dict = defaultdict(Counter)
+    u_idx = {v: i for i, v in enumerate(b_U_sorted)}
+    for edge_subset in zdd:
+        u_deg = [0] * len(b_U_sorted)
+        for u, v in edge_subset:
+            if u in boundary_U_set:
+                u_deg[u_idx[u]] += 1
+            if v in boundary_U_set:
+                u_deg[u_idx[v]] += 1
+        prof_U = tuple(u_deg)
+        if prof_U not in bucket_U:
+            continue
+        req_U = dict(zip(b_U_sorted, prof_U))
+        req: dict[int, int] = {}
+        req.update(req_L)
+        req.update(req_U)
+        if has_singleton_cycle(edge_subset, req):
+            continue
+        V_match = frozenset(v for v, r in req.items() if r == 1)
+        a = alpha_of_crossings(edge_subset, req, V_match)
+        alpha_table[prof_U][(V_match, a)] += 1
+
+    partial = 0
+    for prof_U, alpha_counter in alpha_table.items():
+        items_U = bucket_U[prof_U]
+        for P_L, n_L in items_L:
+            beta_L = _matching_of_path_structure(P_L)
+            for P_U, n_U in items_U:
+                beta_U = _matching_of_path_structure(P_U)
+                beta = beta_L | beta_U
+                for (V_match, a), c_a in alpha_counter.items():
+                    if is_hamiltonian_cycle_on_vmatch(V_match, beta, a):
+                        partial += n_L * n_U * c_a
+    return partial
+
+
+def count_closed_tours_v3_parallel(
+    rows: int,
+    cols: int,
+    n_workers: int | None = None,
+) -> int:
+    split = split_board(rows, cols)
+    lower = half_tour_structures(
+        split.L_vertices, split.L_edges, split.interior_L, split.boundary_L
+    )
+    upper = half_tour_structures(
+        split.U_vertices, split.U_edges, split.interior_U, split.boundary_U
+    )
+    bucket_L = _bucket_by_profile(lower, split.boundary_L)
+    bucket_U = _bucket_by_profile(upper, split.boundary_U)
+
+    b_L_sorted = tuple(sorted(split.boundary_L))
+    b_U_sorted = tuple(sorted(split.boundary_U))
+    boundary_U_set = set(split.boundary_U)
+    crossings = list(split.crossing)
+    if n_workers is None:
+        n_workers = os.cpu_count() or 1
+
+    tasks = list(bucket_L.items())
+    with Pool(
+        processes=n_workers,
+        initializer=_init_worker,
+        initargs=(crossings, b_L_sorted, b_U_sorted, boundary_U_set, bucket_U),
+    ) as pool:
+        partials = pool.map(_work_one_profile_L, tasks, chunksize=16)
+    return sum(partials)

@@ -1,0 +1,9 @@
+.venv/
+.venv-cluster/
+.claude/
+__pycache__/
+*.pyc
+.pytest_cache/
+_cache/
+nohup.out
+.DS_Store
